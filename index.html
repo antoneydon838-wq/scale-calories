@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scale Calories</title>
+</head>
+<body>
+  <h1>Scale Calories</h1>
+
+  <p>
+    <label for="food">Food</label>
+    <select id="food">
+      <option value="165">Cooked chicken breast</option>
+      <option value="89">Banana, peeled</option>
+      <option value="77">Raw potato</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="grams">Weight in grams</label>
+    <input id="grams" type="number" min="0" step="any" inputmode="decimal">
+  </p>
+
+  <output id="result" aria-live="polite">Enter the weight from your scale.</output>
+
+  <script>
+    const food = document.getElementById("food");
+    const grams = document.getElementById("grams");
+    const result = document.getElementById("result");
+
+    function calculate() {
+      if (grams.value === "" || !grams.validity.valid) {
+        result.textContent = "Enter a valid weight in grams.";
+        return;
+      }
+
+      const calories = grams.valueAsNumber * Number(food.value) / 100;
+      result.textContent = `About ${Math.round(calories)} kcal`;
+    }
+
+    food.addEventListener("change", calculate);
+    grams.addEventListener("input", calculate);
+  </script>
+</body>
+</html>
